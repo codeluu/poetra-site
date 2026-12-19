@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/navigation.css';
+import SiteLanguage from '../components/SiteLanguage.astro';
 import ThinkerWelcome from '../components/ThinkerWelcome.astro';
 import { getLinkAttributes } from '../lib/link';
 import { sanityClient, type NavigationItem, type SiteSettings } from '../lib/sanity';
@@ -115,7 +116,11 @@ const canonicalUrl = Astro.site
           Düşünürünü Seç
         </a>
       </nav>
+      <SiteLanguage />
     </header>
+    <script>
+      import '../components/language';
+    </script>
     <script is:inline>
 const menuButton=document.querySelector('.menu-toggle');
 menuButton.addEventListener('click',()=>{

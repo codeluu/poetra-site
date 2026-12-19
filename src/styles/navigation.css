@@ -22,3 +22,15 @@
  .home-nav .choose-thinker svg{display:none}
  .home-nav:has(.menu-toggle[aria-expanded=true]) .site-nav a:not(.choose-thinker){flex-basis:45%}
 }
+.site-lang{border:1px solid #cbbba4;border-radius:7px;padding:8px;color:#905127;background:transparent;cursor:pointer;font:700 13px/1.55 Manrope,sans-serif}
+.site-lang:is(:hover,:focus-visible){border-color:#905127;background:#efe5d5}
+@media(min-width:1151px){.home-nav .site-nav{margin-left:auto}}
+@media(max-width:520px){
+ .site-header.home-nav{gap:6px;padding-inline:10px}
+ .home-nav .brand{font-size:25px;gap:5px}
+ .home-nav .choose-thinker svg{display:none}
+ .home-nav .site-nav .choose-thinker{font-size:12px;padding:9px 6px}
+ .home-nav .site-lang{padding:8px 5px;font-size:12px}
+ .home-nav .menu-toggle{padding:8px 6px}
+}
+@media(max-width:350px){.home-nav .brand img{width:15px}.home-nav .brand{font-size:21px}}

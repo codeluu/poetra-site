@@ -1,6 +1,10 @@
+---
+import SiteLanguage from './SiteLanguage.astro';
+---
 <dialog id="thinker-welcome" aria-labelledby="welcome-title">
-  <button aria-label="Kapat" autofocus>×</button>
-  <h2 id="welcome-title">Düşünürünü Seç</h2>
+  <SiteLanguage />
+  <button class="welcome-close" aria-label="Kapat">×</button>
+  <h2 id="welcome-title">Düşünürünü seç ve sohbet etmeye başla</h2>
   <div id="suggestions"></div>
   <a class="all-thinkers" href="/beraber-dusun/">Tüm düşünürleri gör</a>
 </dialog>
@@ -8,35 +12,48 @@
  const welcome = document.querySelector<HTMLDialogElement>('#thinker-welcome');
  if (welcome && !location.hash) {
    const items = welcome.querySelector('#suggestions')!;
-   welcome.querySelector('button')!.onclick = () => welcome.close();
+   welcome.querySelector<HTMLButtonElement>('.welcome-close')!.onclick = () => welcome.close();
    welcome.addEventListener('click', e => {
      const b = welcome.getBoundingClientRect();
      if (e.target === welcome && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)) welcome.close();
    });
-   fetch('/beraber-dusun/profiles').then(r => r.json()).then(({cards}) => {
-     if (!Array.isArray(cards) || cards.length < 3 || window.scrollY > 50) return;
+   let ids:string[]=[];
+   let request=0;
+   function render(){
+   const version=++request;
+   const en=document.cookie.split('; ').includes('poetra_lang=en');
+   fetch('/beraber-dusun/profiles'+(en?'?lang=en':'')).then(r => r.json()).then(({cards}) => {
+     if (version!==request || !Array.isArray(cards) || cards.length < 3 || (!welcome?.open && (ids.length || window.scrollY>50))) return;
+     const batch=document.createDocumentFragment();
      for (let i=0; i<3; i++) {
-       const [p] = cards.splice(Math.floor(Math.random()*cards.length),1);
+       const index=ids[i]?cards.findIndex(p=>p.id===ids[i]):Math.floor(Math.random()*cards.length);
+       const [p]=cards.splice(index,1);
+       ids[i]=p.id;
        const a = document.createElement('a'), img = document.createElement('img');
-       a.href = '/beraber-dusun/?profil='+encodeURIComponent(p.id);
+       a.href = '/beraber-dusun/?profil='+encodeURIComponent(p.id)+(en?'&lang=en':'');
        img.src = '/beraber-dusun/art/'+encodeURIComponent(p.id)+'-mini.webp';
        img.alt = '';
        const name = document.createElement('strong'), school = document.createElement('small');
        name.textContent = p.name;
        school.textContent = p.school;
        a.append(img,name,school);
-       items.append(a);
+       batch.append(a);
      }
-     welcome.showModal();
+     items.replaceChildren(batch);
+     if(!welcome.open)welcome.showModal();
    }).catch(()=>{ /* The permanent directory link remains available offline. */ });
+   }
+   window.addEventListener('poetra-language',render);
+   render();
  }
 </script>
 <style is:global>
 html:has(#thinker-welcome[open]){overflow:hidden}
 #thinker-welcome{box-sizing:border-box;color:#22303f;background:#fbf6e9;border:1px solid #cbbba4;border-radius:16px;padding:36px 28px 24px;width:min(740px,94vw);max-height:92dvh;text-align:center;margin:auto;box-shadow:0 20px 70px #23170438}
 #thinker-welcome::backdrop{background:#191c22a3;backdrop-filter:blur(4px)}
-#thinker-welcome button{position:absolute;right:8px;top:6px;padding:0;cursor:pointer;width:42px;height:42px;font:26px Georgia;background:none;border:none;color:#73563c}
-#thinker-welcome h2{font:500 clamp(26px,4vw,36px) Fraunces,serif;margin:0 0 22px}
+#thinker-welcome .site-lang{position:absolute;top:10px;left:14px}
+#thinker-welcome .welcome-close{position:absolute;right:8px;top:6px;padding:0;cursor:pointer;width:42px;height:42px;font:26px Georgia;background:none;border:none;color:#73563c}
+#thinker-welcome h2{font:500 clamp(26px,4vw,36px) Fraunces,serif;margin:16px auto 22px;max-width:24ch;text-wrap:balance;line-height:1.16}
 #suggestions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #suggestions a{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid #dcd2c0;border-radius:10px;padding:12px 6px 18px;color:inherit;text-decoration:none;background:#f6eddf}
 #suggestions a:is(:hover,:focus-visible){border-color:#9a5b2e;background:#efe3ce}
