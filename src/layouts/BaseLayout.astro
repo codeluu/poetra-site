@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import PoetraMark from '../components/PoetraMark.astro';
+import '../styles/navigation.css';
+import ThinkerWelcome from '../components/ThinkerWelcome.astro';
 import { getLinkAttributes } from '../lib/link';
 import { sanityClient, type NavigationItem, type SiteSettings } from '../lib/sanity';
 
@@ -96,12 +97,7 @@ const canonicalUrl = Astro.site
     </script>
   </head>
   <body>
-    <header class:list={["site-header", {"home-nav": home}]}>
-      <a class="brand" href="/" aria-label="Poetra ana sayfa">
-        <PoetraMark width={26} class="brand-mark" />
-        <span>Poetra<em>.art</em></span>
-      </a>
-      <nav class="site-nav" aria-label="Ana menü">
+    <header class="site-header home-nav"><a class="brand" href="/" aria-label="Poetra ana sayfa"><img src="/brand/poetra-symbol-transparent.png" width="26" height="39" alt="">poetra</a><button class="menu-toggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="site-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav id="site-links" class="site-nav" aria-label="Ana menü">
         {
           navItems.map((item) => (
             <a
@@ -109,26 +105,35 @@ const canonicalUrl = Astro.site
               aria-current={isActive(item.href ?? '') ? 'page' : undefined}
               {...getLinkAttributes(item.openInNewTab)}
             >
-              {home && icons[item.href ?? ''] && <svg aria-hidden="true" viewBox="0 0 24 24"><path d={icons[item.href ?? '']} /></svg>}
+              {icons[item.href ?? ''] && <svg aria-hidden="true" viewBox="0 0 24 24"><path d={icons[item.href ?? '']} /></svg>}
               {item.label}
             </a>
           ))
         }
-        {home && <a class="choose-thinker" href="/beraber-dusun/">
+        <a class="choose-thinker" href="/beraber-dusun/">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 20v-4a8 8 0 1 1 12-7l2 4h-3v4a1 1 0 0 1-1 1h-4v3M8 9a3 3 0 1 1 4 2.8V13H10v-1.2A3 3 0 0 1 8 9ZM10 15h2"/></svg>
           Düşünürünü Seç
-        </a>}
+        </a>
       </nav>
     </header>
+    <script is:inline>
+const menuButton=document.querySelector('.menu-toggle');
+menuButton.addEventListener('click',()=>{
+ menuButton.setAttribute('aria-expanded',String(menuButton.getAttribute('aria-expanded')!=='true'))
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){
+  menuButton.setAttribute('aria-expanded','false');menuButton.focus()
+ }
+});
+    </script>
+    {home && <ThinkerWelcome />}
     <main>
       <slot />
     </main>
     <footer class="site-footer">
       <div class="footer-top">
-        <a class="brand footer-brand" href="/" aria-label="Poetra ana sayfa">
-          <PoetraMark width={20} class="brand-mark" />
-          <span>Poetra<em>.art</em></span>
-        </a>
+        <a class="brand footer-brand" href="/" aria-label="Poetra ana sayfa"><img src="/brand/poetra-symbol-transparent.png" width="26" height="39" alt="">poetra</a>
         <nav class="footer-nav" aria-label="Alt menü">
           {
             footerItems.map((item) => (

@@ -1,0 +1,55 @@
+<dialog id="thinker-welcome" aria-labelledby="welcome-title">
+  <button aria-label="Kapat" autofocus>×</button>
+  <h2 id="welcome-title">Düşünürünü Seç</h2>
+  <div id="suggestions"></div>
+  <a class="all-thinkers" href="/beraber-dusun/">Tüm düşünürleri gör</a>
+</dialog>
+<script>
+ const welcome = document.querySelector<HTMLDialogElement>('#thinker-welcome');
+ if (welcome && !location.hash) {
+   const items = welcome.querySelector('#suggestions')!;
+   welcome.querySelector('button')!.onclick = () => welcome.close();
+   welcome.addEventListener('click', e => {
+     const b = welcome.getBoundingClientRect();
+     if (e.target === welcome && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)) welcome.close();
+   });
+   fetch('/beraber-dusun/profiles').then(r => r.json()).then(({cards}) => {
+     if (!Array.isArray(cards) || cards.length < 3 || window.scrollY > 50) return;
+     for (let i=0; i<3; i++) {
+       const [p] = cards.splice(Math.floor(Math.random()*cards.length),1);
+       const a = document.createElement('a'), img = document.createElement('img');
+       a.href = '/beraber-dusun/?profil='+encodeURIComponent(p.id);
+       img.src = '/beraber-dusun/art/'+encodeURIComponent(p.id)+'-mini.webp';
+       img.alt = '';
+       const name = document.createElement('strong'), school = document.createElement('small');
+       name.textContent = p.name;
+       school.textContent = p.school;
+       a.append(img,name,school);
+       items.append(a);
+     }
+     welcome.showModal();
+   }).catch(()=>{ /* The permanent directory link remains available offline. */ });
+ }
+</script>
+<style is:global>
+html:has(#thinker-welcome[open]){overflow:hidden}
+#thinker-welcome{box-sizing:border-box;color:#22303f;background:#fbf6e9;border:1px solid #cbbba4;border-radius:16px;padding:36px 28px 24px;width:min(740px,94vw);max-height:92dvh;text-align:center;margin:auto;box-shadow:0 20px 70px #23170438}
+#thinker-welcome::backdrop{background:#191c22a3;backdrop-filter:blur(4px)}
+#thinker-welcome button{position:absolute;right:8px;top:6px;padding:0;cursor:pointer;width:42px;height:42px;font:26px Georgia;background:none;border:none;color:#73563c}
+#thinker-welcome h2{font:500 clamp(26px,4vw,36px) Fraunces,serif;margin:0 0 22px}
+#suggestions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#suggestions a{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid #dcd2c0;border-radius:10px;padding:12px 6px 18px;color:inherit;text-decoration:none;background:#f6eddf}
+#suggestions a:is(:hover,:focus-visible){border-color:#9a5b2e;background:#efe3ce}
+#suggestions img{width:100%;height:165px;object-fit:contain}
+#suggestions strong{font:500 20px Fraunces,serif}
+#suggestions small{font:13px/1.4 Manrope,sans-serif;color:#85512c}
+#thinker-welcome .all-thinkers{display:inline-block;margin-top:20px;background:#22303f;color:#fbf6e9;border-radius:7px;font:600 14px Manrope,sans-serif;text-decoration:none;padding:13px 20px}
+@media(max-width:570px){
+ #thinker-welcome{padding:38px 14px 18px}
+ #suggestions{grid-template-columns:1fr;gap:8px}
+ #suggestions a{display:grid;grid-template-columns:23% 1fr;text-align:left;column-gap:14px;padding:6px 10px}
+ #suggestions img{grid-row:span 2;height:clamp(58px,10vh,90px)}
+ #suggestions strong{align-self:end;font-size:18px}
+ #suggestions small{align-self:start}
+}
+</style>

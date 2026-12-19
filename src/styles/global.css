@@ -1242,32 +1242,3 @@ html.js .poem-sheet .reveal {
     transform: none; /* keep the sheet perfectly legible on narrow screens */
   }
 }
-
-/* Homepage navigation shares the Beraber Düşün control scale. */
-.site-header.home-nav { max-width: 1220px; gap: 18px }
-.home-nav .site-nav { gap: 8px; align-items:center; letter-spacing:normal }
-.home-nav .site-nav a {
-  display:inline-flex; align-items:center; justify-content:center; gap:10px;
-  font:600 14px/1.55 var(--font-ui); white-space:nowrap;
-  border:1px solid #cbbba4; border-radius:7px; padding:8px 12px;
-  color:var(--copper); text-decoration:none;
-}
-.home-nav svg { width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round }
-.home-nav .site-nav a:is(:hover,:focus-visible) { background:var(--paper-secondary); border-color:var(--copper) }
-.home-nav .site-nav .choose-thinker { background:var(--ink); color:var(--sheet); border-color:var(--ink) }
-.home-nav .site-nav .choose-thinker:is(:hover,:focus-visible) { background:var(--copper); color:var(--sheet) }
-@media(max-width:1110px) {
-  .site-header.home-nav { position:relative; flex-wrap:wrap; flex-direction:row; align-items:center; gap:14px }
-  .home-nav .site-nav { width:100%; justify-content:flex-start }
-  .home-nav .choose-thinker { position:absolute; right:24px; top:22px }
-}
-@media(max-width:760px) {
-  .home-nav .site-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
-  .home-nav .site-nav a { gap:5px; padding:8px 4px; font-size:13px }
-  .home-nav .site-nav .choose-thinker { padding:8px }
-}
-@media(max-width:400px) {
-  .site-header.home-nav { padding-inline:12px }
-  .home-nav .choose-thinker { right:12px }
-  .home-nav .site-nav { grid-template-columns:1fr 1fr }
-}
