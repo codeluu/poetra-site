@@ -196,6 +196,12 @@ export const homePage = defineType({
       ],
     }),
     defineField({
+      name: 'seoEn',
+      title: 'English homepage SEO',
+      type: 'seo',
+      group: 'seo',
+    }),
+    defineField({
       name: 'seo',
       title: 'SEO',
       type: 'seo',

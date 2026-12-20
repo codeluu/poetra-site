@@ -59,7 +59,10 @@ const footerItems = siteSettings?.footerNavigation?.length
   : fallbackFooterNavigation;
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
-const home = currentPath === '/';
+const englishHome=currentPath==='/en';
+const home = currentPath === '/' || englishHome;
+const locale = englishHome || currentPath.startsWith('/poetry/en/') ? 'en':'tr';
+const missing = currentPath==='/404' || currentPath==='/404.html';
 const icons: Record<string,string> = {
   '/poetry': 'M3 21 14 10M6 18C5 9 13 3 22 2c-1 5-2 7-5 9l-4 1 2 1q-3 5-9 5Z',
   '/writings': 'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
@@ -82,7 +85,7 @@ const canonicalUrl = Astro.site
 ---
 
 <!doctype html>
-<html lang="tr">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -90,7 +93,11 @@ const canonicalUrl = Astro.site
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" sizes="192x192" />
     <link rel="shortcut icon" href="/favicon.ico" sizes="32x32" />
-    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {missing ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
+    {home && <><link rel="alternate" hreflang="en" href="https://poetra.art/en/" /><link rel="alternate" hreflang="tr" href="https://poetra.art/" /></>}
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
     <title>{pageTitle}</title>
     <!-- Gate reveal-hidden state on JS availability before first paint. -->
     <script is:inline>
@@ -111,7 +118,7 @@ const canonicalUrl = Astro.site
             </a>
           ))
         }
-        <a class="choose-thinker" href="/beraber-dusun/">
+        <a class="choose-thinker" href={englishHome?"/beraber-dusun/?lang=en":"/beraber-dusun/"}>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 20v-4a8 8 0 1 1 12-7l2 4h-3v4a1 1 0 0 1-1 1h-4v3M8 9a3 3 0 1 1 4 2.8V13H10v-1.2A3 3 0 0 1 8 9ZM10 15h2"/></svg>
           Düşünürünü Seç
         </a>
@@ -153,7 +160,7 @@ document.addEventListener('keydown',event=>{
         </nav>
       </div>
       <p class="footer-word" aria-hidden="true">Poetra</p>
-      <p class="footer-meta">{footerText} · {copyrightText}</p>
+      <p class="footer-meta">{englishHome?"Poetry, essays and music":footerText} · {copyrightText}</p>
     </footer>
 
     <!-- One-time entry reveal (§6): single IntersectionObserver, unobserve on

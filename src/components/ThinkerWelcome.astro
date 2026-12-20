@@ -21,7 +21,7 @@ import SiteLanguage from './SiteLanguage.astro';
    let request=0;
    function render(){
    const version=++request;
-   const en=document.cookie.split('; ').includes('poetra_lang=en');
+   const en=location.pathname==='/en/'||document.cookie.split('; ').includes('poetra_lang=en');
    fetch('/beraber-dusun/profiles'+(en?'?lang=en':'')).then(r => r.json()).then(({cards}) => {
      if (version!==request || !Array.isArray(cards) || cards.length < 3 || (!welcome?.open && (ids.length || window.scrollY>50))) return;
      const batch=document.createDocumentFragment();

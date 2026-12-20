@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeHero from '../components/HomeHero.astro';
+import {sanityClient} from '../lib/sanity';
+const home=await sanityClient.fetch(`*[_type=="homePage" && !(_id in path("drafts.**"))][0]{seoEn,heroImage{alt,asset->{_id,url,metadata{dimensions,lqip}}}}`);
+const poems=await sanityClient.fetch(`*[_type=="poetry" && originalLanguage=="en" && defined(slug.current) && !(_id in path("drafts.**"))]|order(publishedAt desc){title,"slug":slug.current}`);
+const totals=await sanityClient.fetch(`{"poems":count(*[_type=="poetry" && defined(slug.current)]),"writings":count(*[_type=="writing" && defined(slug.current)]),"media":count(*[_type=="mediaEntry" && defined(slug.current)])}`);
+const intro='Explore poetry, essays and music by Kutlu Bilge. Meet the philosophers and discover the stories behind their ideas.';
+---
+<BaseLayout title={home?.seoEn?.title || 'Poetry, philosophy and music'} description={home?.seoEn?.description || intro}>
+<HomeHero kicker="Poetra · A literary archive" title={{pre:'A ',em:'peaceful',post:' place for words.'}} lede={intro} counts={totals} image={home?.heroImage}/>
+<section class="section" style="padding-block:2rem">
+<h2>Explore philosophy</h2>
+<p><a href="/beraber-dusun/?lang=en">Choose a thinker</a> · <a href="/beraber-dusun/atlas?lang=en">Philosophy library</a> · <a href="/beraber-dusun/dusunme-masasi?lang=en">Thinking Table</a></p>
+{poems.length>0 && <><h2>Poems in English</h2><ul>{poems.map((p:{title:string,slug:string})=><li><a href={'/poetry/en/'+p.slug+'/'}>{p.title}</a></li>)}</ul></>}
+<h2>From the archive</h2>
+<p><a href="/poetry/">All poetry</a> · <a href="/writings/">Essays in Turkish</a> · <a href="/media/">Music and media</a></p>
+</section>
+</BaseLayout>

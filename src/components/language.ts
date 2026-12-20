@@ -1,4 +1,4 @@
-const savedLanguage = () => document.cookie.split('; ').includes('poetra_lang=en') ? 'en' : 'tr';
+const savedLanguage = () => location.pathname==='/en/' || document.cookie.split('; ').includes('poetra_lang=en') ? 'en' : 'tr';
 const labels: Record<string,string> = {
  'Şiir':'Poetry','Yazılar':'Writings','Felsefe':'Philosophy','Sorgular':'Inquiries',
  'Medya':'Media','Hakkında':'About','Düşünürünü Seç':'Choose a thinker',
@@ -12,6 +12,7 @@ document.querySelectorAll('header a,footer a,#welcome-title,.all-thinkers,.stat-
  for(const child of el.childNodes) if(child instanceof Text && labels[child.data.trim()]) originals.set(child,child.data);
 });
 const isHome = location.pathname==='/';
+if(location.pathname==='/en/')document.cookie='poetra_lang=en; Path=/; Max-Age=34560000; SameSite=Lax; Secure';
 const hero = document.querySelector('.hero-copy h1');
 const lede = document.querySelector('.hero-copy .lede');
 const heading = hero?.innerHTML, intro = lede?.textContent;
@@ -34,6 +35,7 @@ function applyLanguage(){
 document.querySelectorAll('.site-lang').forEach(b=>b.addEventListener('click',()=>{
  const next=savedLanguage()==='en'?'tr':'en';
  document.cookie='poetra_lang='+next+'; Path=/; Max-Age=34560000; SameSite=Lax; Secure';
+ if(isHome||location.pathname==='/en/'){location.assign(next==='en'?'/en/':'/');return}
  applyLanguage()
 }));
 window.addEventListener('pageshow',e=>{if(e.persisted)applyLanguage()});
