@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && rm -rf dist/studio dist/static && sanity build dist/studio -y && cp -R dist/studio/static dist/static",
+    "build": "astro build && rm -rf dist/studio dist/static && sanity build dist/studio -y && cp -R dist/studio/static dist/static && cp dist/studio/index.html dist/studio/istatistik.html",
     "preview": "astro preview",
     "astro": "astro",
     "dev:studio": "sanity dev"
