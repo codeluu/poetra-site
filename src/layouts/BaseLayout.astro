@@ -105,6 +105,7 @@ const canonicalUrl = Astro.site
     </script>
   </head>
   <body>
+    <script is:inline defer src="/beraber-dusun/measure.js"></script>
     <header class="site-header home-nav"><a class="brand" href="/" aria-label="Poetra ana sayfa"><img src="/brand/poetra-symbol-transparent.png" width="26" height="39" alt="">poetra</a><button class="menu-toggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="site-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav id="site-links" class="site-nav" aria-label="Ana menü">
         {
           navItems.map((item) => (

@@ -1,3 +1,4 @@
+import Statistics from "./studio/Statistics";
 import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 import { visionTool } from '@sanity/vision';
@@ -15,6 +16,7 @@ export default defineConfig({
   projectId: 'mcbpzste',
   dataset: 'production',
   basePath: '/studio',
+  tools: [{name: "istatistik", title: "İstatistik", component: Statistics}],
 
   plugins: [
     structureTool({ structure }),
