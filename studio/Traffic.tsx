@@ -1,6 +1,6 @@
 import React,{useState} from 'react'
 type Pages=Record<string,{views:number,ms:number}>
-export type Day={day:string,unique?:number,questions?:Record<string,number>,countries?:Record<string,number>,pages?:Pages,[k:string]:unknown}
+export type Day={day:string,sources?:Record<string,number>,devices?:Record<string,number>,unique?:number,questions?:Record<string,number>,countries?:Record<string,number>,pages?:Pages,[k:string]:unknown}
 const labels:Record<string,string>={'/':'Ana sayfa','/en':'Ana sayfa · EN','/about':'Hakkında','/media':'Medya','/poetry':'Şiir','/writings':'Yazılar','/inquiries':'Sorgular','/felsefe':'Felsefe','/beraber-dusun':'Düşünürünü seç','/beraber-dusun/profil':'Filozof profilleri','/beraber-dusun/sohbet':'Filozof sohbetleri','/beraber-dusun/atlas':'Bilgi Bankası','/beraber-dusun/dusunce-atlasi':'Düşünce Atlası','/beraber-dusun/dusunme-masasi':'Düşünme Masası','/beraber-dusun/tanrilar-ekolu':'Tanrılar Ekolü','/beraber-dusun/feedback':'Geri bildirim','/beraber-dusun/disclaimer':'Yasal açıklama','/other':'Diğer sayfalar'}
 const region=new Intl.DisplayNames(['tr'],{type:'region'})
 const country=(code:string)=>code==='XX'?'Bilinmiyor':region.of(code)||code
