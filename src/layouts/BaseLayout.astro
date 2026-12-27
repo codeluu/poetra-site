@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/navigation.css';
+import ThoughtLinks from '../components/ThoughtLinks.astro';
 import SiteLanguage from '../components/SiteLanguage.astro';
 import ThinkerWelcome from '../components/ThinkerWelcome.astro';
 import { getLinkAttributes } from '../lib/link';
@@ -126,6 +127,7 @@ const canonicalUrl = Astro.site
       </nav>
       <SiteLanguage />
     </header>
+    <ThoughtLinks />
     <script>
       import '../components/language';
     </script>

@@ -1,5 +1,6 @@
 const savedLanguage = () => location.pathname==='/en/' || document.cookie.split('; ').includes('poetra_lang=en') ? 'en' : 'tr';
 const labels: Record<string,string> = {
+ 'Düşünme Masası':'Thinking Table','Felsefe Bilgi Bankası':'Philosophy library','Düşünce Atlası':'Atlas of Thought',
  'Şiir':'Poetry','Yazılar':'Writings','Felsefe':'Philosophy','Sorgular':'Inquiries',
  'Medya':'Media','Hakkında':'About','Düşünürünü Seç':'Choose a thinker',
  'Düşünürünü seç ve sohbet etmeye başla':'Choose a thinker and start chatting',
@@ -8,7 +9,7 @@ const labels: Record<string,string> = {
  'Tüm medya':'All media','Kitap':'Book','Müzik':'Music','Detaylar yakında':'Details coming soon'
 };
 const originals = new Map<Text,string>();
-document.querySelectorAll('header a,footer a,#welcome-title,.all-thinkers,.stat-label,.kicker,.media-link,.archive-type,.shelf-grid span,.shelf-grid small').forEach(el=>{
+document.querySelectorAll('header a,.thought-links a,footer a,#welcome-title,.all-thinkers,.stat-label,.kicker,.media-link,.archive-type,.shelf-grid span,.shelf-grid small').forEach(el=>{
  for(const child of el.childNodes) if(child instanceof Text && labels[child.data.trim()]) originals.set(child,child.data);
 });
 const isHome = location.pathname==='/';
